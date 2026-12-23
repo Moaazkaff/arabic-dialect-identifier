@@ -1,0 +1,11 @@
+numpy
+pandas
+matplotlib
+seaborn
+librosa
+soundfile
+scikit-learn
+joblib
+datasets
+tqdm
+gradio
