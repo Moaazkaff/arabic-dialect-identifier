@@ -17,26 +17,26 @@ spec:
     spec:
       containers:
         - name: dialect-app
-          image: moaaz65/arabic-dialect-identifier:v1.0
+          image: moaaz65/arabic-dialect-identifier:v2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 7860
           resources:
             requests:
-              cpu: "250m"
-              memory: "512Mi"
-            limits:
-              cpu: "1"
+              cpu: "500m"
               memory: "2Gi"
+            limits:
+              cpu: "2"
+              memory: "4Gi"
           readinessProbe:
             httpGet:
               path: /
               port: 7860
-            initialDelaySeconds: 20
+            initialDelaySeconds: 45
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /
               port: 7860
-            initialDelaySeconds: 60
+            initialDelaySeconds: 120
             periodSeconds: 30
