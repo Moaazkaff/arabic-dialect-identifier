@@ -9,3 +9,6 @@ venv/
 whisper_*.npy
 *.pdf
 *.pptx
+*.terraform*
+*.tfstate*
+*.tfvars*

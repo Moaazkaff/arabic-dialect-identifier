@@ -1,0 +1,22 @@
+---
+
+- name: Build a container using ansible 
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Stop running compose
+      command: docker compose down
+      ignore_errors: yes
+
+    - name: Remove arabic-dialect-identifier image
+      command: docker rmi moaaz65/arabic-dialect-identifier:v2
+      ignore_errors: yes
+
+    - name: build docker image using Dockerfile
+      command: docker build -t moaaz65/arabic-dialect-identifier:v2 .
+
+    - name: Push image to dockerhub
+      command: docker push moaaz65/arabic-dialect-identifier:v2 
+
+    - name: Create tag to the image and create a container from the image
+      command: docker compose up -d --build
