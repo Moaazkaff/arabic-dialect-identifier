@@ -1,0 +1,14 @@
+services:
+  dialect-app:
+    build: .
+    image: arabic-dialect-identifier
+    container_name: dialect-app
+    ports:
+      - "7860:7860"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:7860')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
