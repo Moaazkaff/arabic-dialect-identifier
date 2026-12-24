@@ -1,0 +1,6 @@
+numpy
+librosa
+soundfile
+joblib
+gradio
+scikit-learn==1.10.0
