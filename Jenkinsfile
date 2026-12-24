@@ -31,7 +31,7 @@ pipeline{
                 ]) 
                 {
                     sh '''
-                        eksctl delete cluster -n comingsoon-cluster --region us-east-1
+                        eksctl delete cluster -n arabic-dialect-identifier-cluster --region us-east-1
                     '''
                     sleep(time: 180, unit: 'SECONDS')
                 }
