@@ -7,3 +7,5 @@ venv/
 .venv/
 .env
 whisper_*.npy
+*.pdf
+*.pptx
