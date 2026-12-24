@@ -4,7 +4,7 @@ metadata:
   name: dialect-app
   namespace: dialect
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: dialect-app
   ports:

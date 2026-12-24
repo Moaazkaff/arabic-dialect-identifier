@@ -20,23 +20,23 @@ pipeline{
         } 
 
 
-        // stage('Delete Cluster'){
-        //     steps{
-        //         withCredentials([
-        //             aws(
-        //                 accessKeyVariable: 'AWS_ACCESS_KEY_ID', 
-        //                 credentialsId: 'aws', 
-        //                 secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'
-        //                 )
-        //         ]) 
-        //         {
-        //             sh '''
-        //                 eksctl delete cluster -n comingsoon-cluster --region us-east-1
-        //             '''
-        //             sleep(time: 180, unit: 'SECONDS')
-        //         }
-        //     }
-        // }        
+        stage('Delete Cluster'){
+            steps{
+                withCredentials([
+                    aws(
+                        accessKeyVariable: 'AWS_ACCESS_KEY_ID', 
+                        credentialsId: 'aws', 
+                        secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'
+                        )
+                ]) 
+                {
+                    sh '''
+                        eksctl delete cluster -n comingsoon-cluster --region us-east-1
+                    '''
+                    sleep(time: 180, unit: 'SECONDS')
+                }
+            }
+        }        
 
         stage('Create Cluster'){
             steps{
@@ -67,7 +67,9 @@ pipeline{
                 ]) 
                 {
                     sh '''
-                        kubectl apply -f k8s/namespace.yml
+                        aws eks update-kubeconfig --name arabic-dialect-identifier-cluster
+                        sleep 5
+                        kubectl  apply -f namespace.yaml
                     '''
                 }
             }
@@ -84,8 +86,8 @@ pipeline{
                 {
                     sh '''
                         cd k8s/
-                        kubectl apply -n dialect -f deployment.yml 
-                        kubectl apply -n dialect -f service.yml
+                        kubectl apply -n dialect -f deployment.yaml  
+                        kubectl apply -n dialect -f service.yaml
                     '''
                 }
             }
