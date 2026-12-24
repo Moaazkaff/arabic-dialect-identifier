@@ -1,11 +1,24 @@
 services:
-  dialect-app:
-    build: .
-    image: arabic-dialect-identifier:v2
-    container_name: dialect-app
+  mfcc-app:
+    image: moaaz65/arabic-dialect-identifier:v1.0
+    container_name: dialect-mfcc
     ports:
       - "7860:7860"
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:7860')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  whisper-app:
+    image: moaaz65/arabic-dialect-identifier:v2
+    container_name: dialect-whisper
+    ports:
+      - "7861:7860"
+    restart: unless-stopped
+    mem_limit: 4g
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:7860')"]
       interval: 30s
