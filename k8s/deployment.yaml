@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dialect-app
+  namespace: dialect
+  labels:
+    app: dialect-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dialect-app
+  template:
+    metadata:
+      labels:
+        app: dialect-app
+    spec:
+      containers:
+        - name: dialect-app
+          image: moaaz65/arabic-dialect-identifier:v1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 7860
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 7860
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 7860
+            initialDelaySeconds: 60
+            periodSeconds: 30
